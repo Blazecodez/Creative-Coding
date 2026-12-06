@@ -21,7 +21,7 @@ void setup() {
   rowH = (height - topM - bottomM) / 7.0;
 
   // -- load every row of the file into an array of Strings:
-  lines = loadStrings("listening_data.csv");
+  lines = loadStrings("music_history_data.csv");
 
   // -- start at 1 to skip the header row, then create one Play object per row:
   for (int i = 1; i < lines.length; i++) {
