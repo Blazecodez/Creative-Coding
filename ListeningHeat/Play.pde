@@ -1,29 +1,46 @@
 // Play.pde
 // One object per play. It holds the data for a single track listen and
 // knows how to work out its own position and draw itself.
-// (Variables like leftM, rowH and startFrame live in the main ListeningHeat tab.)
+// (Variables like leftM, rowH and glowScale live in the main ListeningHeat tab.)
 
 class Play {
-  int day;          // 0 = Monday ... 6 = Sunday
-  float minutes;    // minutes since midnight
+  int day;            // 0 = Monday ... 6 = Sunday
+  float minutes;      // minutes since midnight
   String title;
-  float x, y;       // position on screen
-  float radius;
-  int delay;        // frames before this circle starts to appear
+  int repeats = 1;    // how many times this track appears in the data
+  PVector position;   // where it is drawn on the canvas
+  float radius;       // glow size - bigger for tracks I replayed
+  int delay;          // frames before this circle starts to appear
 
-  Play(int day, float minutes, String title) {
-    this.day = day;
-    this.minutes = minutes;
-    this.title = title;
+  Play(int d, float m, String t) {
+    day = d;
+    minutes = m;
+    title = t;
+    radius = 26;
 
-    x = map(minutes, 0, 1440, leftM, width - rightM);
-    y = topM + day * rowH + rowH / 2 + random(-rowH * 0.18, rowH * 0.18);  // small jitter
-    radius = random(26, 40);
-    delay = int(random(0, 150));
+    // -- time of day sets x, the day of the week sets the row (y) with a little jitter:
+    float x = map(minutes, 0, 1440, leftM, width - rightM);
+    float y = topM + day * rowH + rowH / 2 + random(-rowH * 0.18, rowH * 0.18);
+    position = new PVector(x, y);
+
+    // -- earlier in the day appears first, so each day plays out left to right:
+    delay = int(map(minutes, 0, 1440, 0, 150));
   }
 
+  // -- called from setup() once the number of replays is known:
+  void setRepeats(int n) {
+    repeats = n;
+    radius = map(constrain(n, 1, 6), 1, 6, 26, 55);
+  }
+
+  // -- how far through its fade-in this play is (0 to 1):
+  float growth() {
+    return constrain((frameCount - startFrame - delay) / 40.0, 0, 1);
+  }
+
+  // -- the soft glow (drawn while additive blending is on):
   void display() {
-    float grow = constrain((frameCount - startFrame - delay) / 40.0, 0, 1);
+    float grow = growth();
     if (grow <= 0) return;
 
     noStroke();
@@ -31,11 +48,27 @@ class Play {
     for (int i = 0; i < 6; i++) {
       float f = 1 - i / 6.0;
       fill(255, 70, 15, 9 + i * 3);
-      ellipse(x, y, radius * 2 * f * grow, radius * 2 * f * grow);
+      circle(position.x, position.y, radius * 2 * f * grow * glowScale);
     }
+  }
+
+  // -- the small dot at the exact time of the play (drawn after the glows):
+  void displayDot() {
+    if (growth() < 0.5) return;
+
+    noStroke();
+    if (repeats > 1) {
+      fill(80, 200, 255, 230);     // blue = a track played more than once
+    } else {
+      fill(255, 255, 255, 220);    // white = played once
+    }
+    circle(position.x, position.y, 5);
+
     if (this == hovered) {
-      fill(255, 255, 255, 120);
-      ellipse(x, y, 6, 6);
+      noFill();
+      stroke(255);
+      strokeWeight(1.5);
+      circle(position.x, position.y, 14);
     }
   }
 
