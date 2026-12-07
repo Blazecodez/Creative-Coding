@@ -38,6 +38,3 @@ Each play is one object of the `Play` class, so there are 120 circles in total.
 - `listening_data.csv`: the plays the sketch reads. It has the day of the week (0 = Monday) and the minutes since midnight as plain numbers, worked out from my original date and time columns
 - `music_history_data.csv`: my original data, with the date and time as exported
 - `Plan.txt`: early notes and ideas for the project
-
-## What I learned
-- [Write two or three honest lines in your own words, for example what was hard, what surprised you in the data, or what you would change.]
