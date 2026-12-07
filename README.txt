@@ -9,7 +9,7 @@ exploring **when during the day I listen to music most across one week**.
 ## The data
 - Source: my YouTube Music play history, exported to CSV (`data.csv`)
 - Period: [start date] to [end date] (7 days)
-- Observations: [number] plays (at least 100)
+- Observations: 120 plays (at least 100)
 - Fields used: [timestamp, track title, artist]
 - Music only: I excluded other YouTube watching from the dataset
 
@@ -41,24 +41,17 @@ A Processing sketch that visualises my YouTube Music listening history.
 
 About:
 
-I'm collecting data on how much music I listen to daily and when I listen to them. I collected the songs that I played and which time and date I played them in a csv file.
+I'm collecting data on how much music I listen to daily and when I listen to them. 
+I collected the songs that I played and which time and date I played them in a csv file and created a processing sketch to visualise my plays for one specific week.
 
 
 
 
 
-Data
-Source: my YouTube Music history, exported with Google Takeout (JSON)
-Size: [N] plays, from [start date] to [end date]  (still to be decided)
-Fields used: Date, time, title, artist
-
-
-How to read it
 
 
 
-What I learned
-
+How to rea
 
 
 How to run
