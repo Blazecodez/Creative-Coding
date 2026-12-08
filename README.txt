@@ -35,6 +35,6 @@ Each play is one object of the `Play` class, so there are 120 circles in total.
 - **Put to another use:** music history is usually used for recommendations. I used it to see the rhythm of my own days
 
 ## Files
-- `listening_data.csv`: the plays the sketch reads. It has the day of the week (0 = Monday) and the minutes since midnight as plain numbers, worked out from my original date and time columns
+- `listening_data.csv`: the plays the sketch reads. It has the day of the week (0 = Monday) and the time of day in `HH:MM` format, worked out from my original date and time columns
 - `music_history_data.csv`: my original data, with the date and time as exported
 - `Plan.txt`: early notes and ideas for the project

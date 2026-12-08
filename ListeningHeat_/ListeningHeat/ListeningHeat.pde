@@ -5,7 +5,7 @@
 // A small dot marks the exact moment of each play: white = heard once,
 // blue = a track I played more than once.
 
-String[] lines;                                   // each row of the data file
+Table data;                                       // rows from the data file
 ArrayList<Play> plays = new ArrayList<Play>();    // one Play object per row
 String[] dayNames = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
 
@@ -20,19 +20,16 @@ void setup() {
   textFont(createFont("SansSerif", 14));
   rowH = (height - topM - bottomM) / 7.0;
 
-  // -- load every row of the file into an array of Strings:
-  lines = loadStrings("listening_data.csv");
+  // -- load the CSV by its column names, including quoted titles with commas:
+  data = loadTable("listening_data.csv", "header");
 
-  // -- start at 1 to skip the header row, then create one Play object per row:
-  for (int i = 1; i < lines.length; i++) {
-    String[] tokens = split(lines[i], ",");
-    if (tokens.length < 3) continue;          // ignore any blank line
+  // -- create one Play object per row, converting the time to minutes for plotting:
+  for (int i = 0; i < data.getRowCount(); i++) {
+    int day = data.getInt(i, "weekday");        // 0 = Monday ... 6 = Sunday
+    String time = data.getString(i, "time");    // HH:MM
+    String title = data.getString(i, "title");
 
-    int day = int(tokens[0]);                 // 0 = Monday ... 6 = Sunday
-    float minutes = float(tokens[1]);         // minutes since midnight
-    String title = tokens[2];
-
-    plays.add(new Play(day, minutes, title));
+    plays.add(new Play(day, time, title));
   }
   println("Plays created: " + plays.size());
 

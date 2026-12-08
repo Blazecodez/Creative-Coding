@@ -12,9 +12,10 @@ class Play {
   float radius;       // glow size - bigger for tracks I replayed
   int delay;          // frames before this circle starts to appear
 
-  Play(int d, float m, String t) {
+  Play(int d, String time, String t) {
     day = d;
-    minutes = m;
+    String[] timeParts = split(time, ':');
+    minutes = int(timeParts[0]) * 60 + int(timeParts[1]);
     title = t;
     radius = 26;
 
