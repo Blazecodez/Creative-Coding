@@ -69,7 +69,16 @@ void draw() {
       hovered = p;
     }
   }
-
+  // -- if the hovered play is a replayed track, join it to every other play of the same track:
+  if (hovered != null && hovered.repeats > 1) {
+    stroke(80, 200, 255, 160);
+    strokeWeight(1.5);
+    for (Play p : plays) {
+      if (p != hovered && p.title.equals(hovered.title)) {
+        line(hovered.position.x, hovered.position.y, p.position.x, p.position.y);
+      }
+    }
+  }
   // -- pass 2: a small dot on top of each glow so every play stays visible:
   for (Play p : plays) {
     p.displayDot();
