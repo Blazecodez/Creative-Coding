@@ -7,9 +7,7 @@ A Processing sketch that shows when I listen to music the most during the week. 
 - Period: 20 October to 3 November 2026 (15 days)
 - Size: 121 plays
 - Fields used: date, time, track title and artist. There is also a genre column, which I haven't used in the sketch
-- Music only: I left out everything else I watched on YouTube
 
-Because the data covers about two weeks, the sketch groups plays by day of the week. For example, the Tuesday row holds three different Tuesdays.
 
 ## The sketch
 Each play is one object of the Play class, so there are 121 circles in total.
@@ -19,12 +17,12 @@ Each play is one object of the Play class, so there are 121 circles in total.
 - Glow: where circles overlap their light adds up, so the brightest areas are where I listen most
 - Glow size: a track I replayed gets a bigger glow
 - Small dot: marks the exact moment of each play. White means I heard it once and blue means it is a track I played more than once
-- Interaction: hover over a dot to see the track name and time, click to replay the animation, and press `<` or `>` to change the glow size
+- Interaction: hover over a dot to see the track name and time, click to replay the animation, and press < or > (not the arrow keys) to change the glow size
 
 ## How to run
 1. Install [Processing](https://processing.org/)
-2. Open the ListeningHeat sketch ( ListeningHeatmap.pde, with Play.pde beside it)
-3. Make sure listening_data.csv is in the same ListeningHeat as the ListeningHeatmap.pde and Play.pde
+2. Open the ListeningHeatmap sketch ( ListeningHeatmap.pde, with Play.pde beside it)
+3. Make sure listening_data.csv is in the same ListeningHeatmap folder as the ListeningHeatmap.pde and Play.pde
 4. Press Run
 
 
