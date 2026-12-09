@@ -56,7 +56,7 @@ void draw() {
   background(12, 8, 20);
   drawGrid();
 
-  // draw the soft glows for each play, using additive blending so overlapping circles add up to brighter light:
+  // pass 1: draw the soft glows for each play, using additive blending so overlapping circles add up to brighter light:
   blendMode(ADD);
   for (Play p : plays) {
     p.display();
@@ -84,7 +84,7 @@ void draw() {
       }
     }
   }
-  //  pass 2: a small dot on top of each glow so every play stays visible:
+  // pass 2: a small dot on top of each glow so every play stays visible:
   for (Play p : plays) {
     p.displayDot();
   }
