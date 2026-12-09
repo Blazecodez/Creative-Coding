@@ -1,27 +1,30 @@
-// Listening Heat
+// Listening Heatmap
 // Every play is a soft glowing circle. Rows are days of the week, the horizontal
 // axis is time of day. Where circles overlap their light adds up, so the busiest
 // listening times burn hotter. A bigger glow means a track I replayed.
 // A small dot marks the exact moment of each play: white = heard once,
 // blue = a track I played more than once.
 
+
+// the data and the table loaded from the CSV, and one Play object for each row of it:
 Table data;                                       // rows from the data file
 ArrayList<Play> plays = new ArrayList<Play>();    // one Play object per row
 String[] dayNames = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
-
 float leftM = 90, rightM = 50, topM = 100, bottomM = 80;
 float rowH;
-float glowScale = 1.0;    // changed with the < and > keys
+float glowScale = 1.0;   // changed with the < and > keys
+
 int startFrame = 0;
 Play hovered = null;
 boolean showGenre = false;   // toggled with the G key
 
+// setup runs once: loads the csv and makes a Play for every row
 void setup() {
   size(1100, 650);
   textFont(createFont("SansSerif", 14));
   rowH = (height - topM - bottomM) / 7.0;
 
-  // -- load the CSV file exported from YouTube Music, which has a header row and these columns: 
+ // load the csv (weekday, time, title, artist, genre)
   data = loadTable("listening_data.csv", "header");
 
   // -- create one Play object per row, converting the time to minutes for plotting:
@@ -47,6 +50,8 @@ void setup() {
   }
 }
 
+
+// -- the main draw loop, called once per frame:
 void draw() {
   background(12, 8, 20);
   drawGrid();
@@ -58,7 +63,7 @@ void draw() {
   }
   blendMode(BLEND);
 
-  // -- find the play closest to the mouse:
+  // find the circle closest to the mouse:
   hovered = null;
   float best = 16;
   for (Play p : plays) {
@@ -68,7 +73,7 @@ void draw() {
       hovered = p;
     }
   }
-  // -- if the hovered play is a replayed track, join it to every other play of the same track:
+  // if the hovered play is a replayed track, join it to every other play of the same track:
   if (hovered != null && hovered.repeats > 1) {
     stroke(80, 200, 255, 160);
     strokeWeight(1.5);
@@ -78,7 +83,7 @@ void draw() {
       }
     }
   }
-  // -- pass 2: a small dot on top of each glow so every play stays visible:
+  //  pass 2: a small dot on top of each glow so every play stays visible:
   for (Play p : plays) {
     p.displayDot();
   }
@@ -87,6 +92,7 @@ void draw() {
   if (hovered != null) drawTooltip(hovered);
 }
 
+// draw the grid of days and times, with labels:
 void drawGrid() {
   stroke(255, 25);
   strokeWeight(1);
@@ -191,9 +197,12 @@ void keyPressed() {
 
 
 //  Return a colour for each genre, used when the G key is pressed:
+
+
 color genreColor(String g) {
   if (g.equals("Anime")) return color(255, 90, 200);        // pink
   if (g.equals("Soundtrack")) return color(90, 230, 120);   // green
   if (g.equals("J-Pop")) return color(255, 220, 60);        // yellow
   return color(170, 150, 255);                              // every other genre: purple
 }
+

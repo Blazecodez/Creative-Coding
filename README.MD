@@ -12,7 +12,7 @@ A Processing sketch that shows when I listen to music the most during the week. 
 Because the data covers about two weeks, the sketch groups plays by day of the week. For example, the Tuesday row holds three different Tuesdays.
 
 ## The sketch
-Each play is one object of the `Play` class, so there are 120 circles in total.
+Each play is one object of the Play class, so there are 121 circles in total.
 
 - Rows: the day of the week, Monday at the top and Sunday at the bottom
 - Left to right: the time of day, from 00:00 to 24:00
@@ -23,18 +23,14 @@ Each play is one object of the `Play` class, so there are 120 circles in total.
 
 ## How to run
 1. Install [Processing](https://processing.org/)
-2. Open the `ListeningHeat` sketch (`ListeningHeat.pde`, with `Play.pde` beside it)
-3. Make sure `listening_data.csv` is in the sketch's `data` folder
+2. Open the ListeningHeat sketch ( ListeningHeatmap.pde, with Play.pde beside it)
+3. Make sure listening_data.csv is in the same ListeningHeat as the ListeningHeatmap.pde and Play.pde
 4. Press Run
 
-## Creativity (SCAMPER)
-- **Substitute:** instead of a bar chart or line graph, each play is a soft light made from stacked see-through circles
-- **Combine:** the day, the time of day and whether I replayed a track all appear in one picture
-- **Adapt:** I borrowed the idea of a heat map, but the heat comes from circles overlapping and adding their light together, not from coloured squares
-- **Modify:** replayed tracks get a bigger glow, and the circles fade in from left to right so each day builds up through its hours
-- **Put to another use:** music history is usually used for recommendations. I used it to see the rhythm of my own days
 
 ## Files
-- `listening_data.csv`: the plays the sketch reads. It has the day of the week (0 = Monday) and the time of day in `HH:MM` format, worked out from my original date and time columns
-- `music_history_data.csv`: my original data, with the date and time as exported
-- `Plan.txt`: early notes and ideas for the project
+- README.MD
+- ListeningHeat
+    - listening_data.csv
+    - ListeningHeatmap.pde
+    - Play.pde
