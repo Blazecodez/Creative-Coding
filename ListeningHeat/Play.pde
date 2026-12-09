@@ -6,13 +6,14 @@
 class Play {
   int day;            // 0 = Monday ... 6 = Sunday
   float minutes;      // minutes since midnight
-  String title;
-  String genre;
+  String title;       // track title
+  String genre;       // track genre
   int repeats = 1;    // how many times this track appears in the data
   PVector position;   // where it is drawn on the canvas
   float radius;       // glow size - bigger for tracks I replayed
   int delay;          // frames before this circle starts to appear
 
+  // builds a Play from one row of the data
     Play(int d, String time, String t, String g) {
     day = d;
     String[] timeParts = split(time, ':');
@@ -77,7 +78,7 @@ class Play {
       circle(position.x, position.y, 14);
     }
   }
-
+  // turns minutes back into hh:mm for the tooltip
   String timeString() {
     int h = int(minutes / 60);
     int m = int(minutes % 60);
