@@ -1,6 +1,6 @@
 # Creative Coding: Dear Data 100
 
-A Processing sketch that shows when I listen to music the most during the week. Every play from my YouTube Music history becomes a glowing circle, and the places where lots of circles overlap like a heatmap to show my busiest listening times.
+A Processing sketch that shows when I listen to music the most during the week. Every song played from my YouTube Music history becomes a glowing circle, and the places where lots of circles overlap like a heatmap to show my busiest listening times. You can use your mouse to hover over the circles to see what song was played and at what date and time. The sketch will also say the key binds and their functions.
 
 ## The data
 - Source: my YouTube Music listening history, saved into a CSV file
