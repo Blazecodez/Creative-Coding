@@ -20,7 +20,7 @@ void setup() {
   textFont(createFont("SansSerif", 14));
   rowH = (height - topM - bottomM) / 7.0;
 
-  // -- load the CSV by its column names, including quoted titles with commas:
+  // -- load the CSV file exported from YouTube Music, which has a header row and these columns: 
   data = loadTable("listening_data.csv", "header");
 
   // -- create one Play object per row, converting the time to minutes for plotting:
