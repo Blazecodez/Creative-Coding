@@ -7,16 +7,18 @@ class Play {
   int day;            // 0 = Monday ... 6 = Sunday
   float minutes;      // minutes since midnight
   String title;
+  String genre;
   int repeats = 1;    // how many times this track appears in the data
   PVector position;   // where it is drawn on the canvas
   float radius;       // glow size - bigger for tracks I replayed
   int delay;          // frames before this circle starts to appear
 
-  Play(int d, String time, String t) {
+    Play(int d, String time, String t, String g) {
     day = d;
     String[] timeParts = split(time, ':');
     minutes = int(timeParts[0]) * 60 + int(timeParts[1]);
     title = t;
+    genre = g;
     radius = 26;
 
     // -- time of day sets x, the day of the week sets the row (y) with a little jitter:
@@ -58,11 +60,14 @@ class Play {
     if (growth() < 0.5) return;
 
     noStroke();
-    if (repeats > 1) {
+        if (showGenre) {
+      fill(genreColor(genre));     // colour by genre when G is pressed
+    } else if (repeats > 1) {
       fill(80, 200, 255, 230);     // blue = a track played more than once
     } else {
       fill(255, 255, 255, 220);    // white = played once
     }
+    
     circle(position.x, position.y, 5);
 
     if (this == hovered) {

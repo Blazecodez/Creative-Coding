@@ -14,6 +14,7 @@ float rowH;
 float glowScale = 1.0;    // changed with the < and > keys
 int startFrame = 0;
 Play hovered = null;
+boolean showGenre = false;   // toggled with the G key
 
 void setup() {
   size(1100, 650);
@@ -27,9 +28,10 @@ void setup() {
   for (int i = 0; i < data.getRowCount(); i++) {
     int day = data.getInt(i, "weekday");        // 0 = Monday ... 6 = Sunday
     String time = data.getString(i, "time");    // HH:MM
-    String title = data.getString(i, "title");
+      String title = data.getString(i, "title");
+    String genre = data.getString(i, "genre");
 
-    plays.add(new Play(day, time, title));
+    plays.add(new Play(day, time, title, genre));
   }
   println("Plays created: " + plays.size());
 
@@ -61,7 +63,7 @@ void draw() {
   float best = 16;
   for (Play p : plays) {
     float d = dist(mouseX, mouseY, p.position.x, p.position.y);
-    if (d < best) {
+  if (d < best && p.growth() >= 0.5) {
       best = d;
       hovered = p;
     }
@@ -109,6 +111,10 @@ void drawGrid() {
   }
 }
 
+
+// -- draw the title and legend at the top of the screen:
+
+
 void drawTitle() {
   noStroke();
   fill(255, 230);
@@ -119,23 +125,39 @@ void drawTitle() {
   fill(255, 140);
   text(plays.size() + " plays  |  brighter = more listening  |  bigger glow = a replayed track", width / 2, 62);
 
-  // -- legend for the two dot colours:
+  // -- legend for the dot colours (changes with the G key):
   float ly = 82;
-  float lx = width / 2 - 150;
-  fill(255, 255, 255, 220);
-  ellipse(lx, ly, 7, 7);
-  fill(255, 140);
   textAlign(LEFT, CENTER);
-  text("played once", lx + 10, ly);
-  fill(80, 200, 255, 230);
-  ellipse(lx + 120, ly, 7, 7);
-  fill(255, 140);
-  text("a track I replayed", lx + 130, ly);
+  if (showGenre) {
+    String[] names = {"Anime", "Soundtrack", "J-Pop", "other"};
+    float lx = width / 2 - 170;
+    for (int i = 0; i < names.length; i++) {
+      fill(genreColor(names[i]));
+      ellipse(lx, ly, 7, 7);
+      fill(255, 140);
+      text(names[i], lx + 10, ly);
+      lx = lx + textWidth(names[i]) + 35;
+    }
+  } else {
+    float lx = width / 2 - 150;
+    fill(255, 255, 255, 220);
+    ellipse(lx, ly, 7, 7);
+    fill(255, 140);
+    text("played once", lx + 10, ly);
+    fill(80, 200, 255, 230);
+    ellipse(lx + 120, ly, 7, 7);
+    fill(255, 140);
+    text("a track I replayed", lx + 130, ly);
+  }
+
+// -- instructions at the bottom of the sketch:
+
 
   textAlign(CENTER, CENTER);
-  text("click to replay  |  < and > change the glow size", width / 2, height - 20);
+  text("click to replay  |  < and > change the glow size (make sure to press Ctrl+Shift) |  G colours the dots by genre", width / 2, height - 20);
 }
 
+// -- draw a tooltip for the hovered song being displayed, showing the title, day, time and number of replays of the song:
 void drawTooltip(Play p) {
   String t = p.title + "  (" + dayNames[p.day] + " " + p.timeString() + ")";
   if (p.repeats > 1) t += "  played " + p.repeats + "x";
@@ -151,11 +173,27 @@ void drawTooltip(Play p) {
   text(t, bx, by);
 }
 
+
+// mouse click replays the fade-in of all the plays, so the glows build up again from nothing when the user clicks the mouse
 void mousePressed() {
   startFrame = frameCount;   // replay the fade-in
 }
 
+
+// Keyboard controls: < and > change the glow size, G toggles colouring the dots by genre
+
+
 void keyPressed() {
   if (key == '>') glowScale = glowScale * 1.1;
   if (key == '<') glowScale = glowScale / 1.1;
+  if (key == 'g' || key == 'G') showGenre = !showGenre;
+}
+
+
+//  Return a colour for each genre, used when the G key is pressed:
+color genreColor(String g) {
+  if (g.equals("Anime")) return color(255, 90, 200);        // pink
+  if (g.equals("Soundtrack")) return color(90, 230, 120);   // green
+  if (g.equals("J-Pop")) return color(255, 220, 60);        // yellow
+  return color(170, 150, 255);                              // every other genre: purple
 }
