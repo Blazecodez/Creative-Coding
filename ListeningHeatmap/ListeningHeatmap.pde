@@ -163,7 +163,7 @@ void drawTitle() {
 
 
   textAlign(CENTER, CENTER);
-  text("click to replay  |  < and > change the glow size (make sure to press Ctrl+Shift) |  G colours the dots by genre", width / 2, height - 20);
+  text("click to replay  |  < and > change the glow size (make sure to hold Ctrl+Shift) |  G colours the dots by genre", width / 2, height - 20);
 }
 
 // draw a tooltip for the hovered song being displayed, showing the title, day, time and number of replays of the song:
