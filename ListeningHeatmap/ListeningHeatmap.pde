@@ -27,18 +27,18 @@ void setup() {
  // load the csv (weekday, time, title, artist, genre)
   data = loadTable("listening_data.csv", "header");
 
-  // -- create one Play object per row, converting the time to minutes for plotting:
+  // create one Play object per row, converting the time to minutes for plotting:
   for (int i = 0; i < data.getRowCount(); i++) {
     int day = data.getInt(i, "weekday");        // 0 = Monday ... 6 = Sunday
     String time = data.getString(i, "time");    // HH:MM
-      String title = data.getString(i, "title");
-    String genre = data.getString(i, "genre");
+      String title = data.getString(i, "title"); // track title
+    String genre = data.getString(i, "genre");  // track genre
 
     plays.add(new Play(day, time, title, genre));
   }
   println("Plays created: " + plays.size());
 
-  // -- count how many times each track appears, and tell each Play object:
+  // count how many times each track appears, and tell each Play object:
   for (Play p : plays) {
     int count = 0;
     for (Play other : plays) {
@@ -51,12 +51,12 @@ void setup() {
 }
 
 
-// -- the main draw loop, called once per frame:
+// the main draw loop, called once per frame:
 void draw() {
   background(12, 8, 20);
   drawGrid();
 
-  // -- pass 1: additive blending, so overlapping glows add up into "heat":
+  // draw the soft glows for each play, using additive blending so overlapping circles add up to brighter light:
   blendMode(ADD);
   for (Play p : plays) {
     p.display();
@@ -119,7 +119,7 @@ void drawGrid() {
 }
 
 
-// -- draw the title and legend at the top of the screen:
+// draw the title and legend at the top of the screen:
 
 
 void drawTitle() {
@@ -132,7 +132,9 @@ void drawTitle() {
   fill(255, 140);
   text(plays.size() + " plays  |  brighter = more listening  |  bigger glow = a replayed track", width / 2, 62);
 
-  // -- legend for the dot colours (changes with the G key):
+
+
+  // legend for the dot colours (changes with the G key):
   float ly = 82;
   textAlign(LEFT, CENTER);
   if (showGenre) {
@@ -157,14 +159,14 @@ void drawTitle() {
     text("a track I replayed", lx + 130, ly);
   }
 
-// -- instructions at the bottom of the sketch:
+// instructions that will appearat the bottom of the sketch for the keybinds:
 
 
   textAlign(CENTER, CENTER);
   text("click to replay  |  < and > change the glow size (make sure to press Ctrl+Shift) |  G colours the dots by genre", width / 2, height - 20);
 }
 
-// -- draw a tooltip for the hovered song being displayed, showing the title, day, time and number of replays of the song:
+// draw a tooltip for the hovered song being displayed, showing the title, day, time and number of replays of the song:
 void drawTooltip(Play p) {
   String t = p.title + "  (" + dayNames[p.day] + " " + p.timeString() + ")";
   if (p.repeats > 1) t += "  played " + p.repeats + "x";
