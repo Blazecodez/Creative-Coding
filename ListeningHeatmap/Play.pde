@@ -1,7 +1,7 @@
 // Play.pde
 // One object per play. It holds the data for a single track listen and
 // knows how to work out its own position and draw itself.
-// (Variables like leftM, rowH and glowScale live in the main ListeningHeat tab.)
+// (Variables like leftM, rowH and glowScale live in the main ListeningHeatmap tab.)
 
 class Play {
   int day;            // 0 = Monday ... 6 = Sunday
