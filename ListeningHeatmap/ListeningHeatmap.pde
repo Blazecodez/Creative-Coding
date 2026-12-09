@@ -73,7 +73,8 @@ void draw() {
       hovered = p;
     }
   }
-  // if the hovered play is a replayed track, join it to every other play of the same track:
+
+  // if the hovered song is a replayed track, it joins it to every other play of the same track with a line:
   if (hovered != null && hovered.repeats > 1) {
     stroke(80, 200, 255, 160);
     strokeWeight(1.5);
